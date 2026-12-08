@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Steve Merkley, Biology</title>
+<meta name="claude:search" content="A prototype personal website for a community college biology instructor who studies desert river ecology. It opens with a portrait, a wide photo of a desert river lined with cottonwoods and a strip of wildlife photos, then lists research projects, a field journal blog, news, publications, teaching and contact details. It resembles an academic portfolio or field naturalist's homepage.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=DM+Sans:opsz,wght@9..40,400;9..40,600;9..40,700&display=swap" rel="stylesheet">
+<style>
+/* VOICE everyday: a naturalist's homepage, calm and outdoorsy, written in first person
+   IDEA a field station on the San Pedro River: the page reads like a river transect, bank to bank, with specimen labels
+   PICTURE Steve's own photo of the San Pedro, full bleed, with a strip of his field photos as specimen cards
+   COLOUR cottonwood green leads, river blue supports, desert-mallow coral marks what matters; pale leaf ground by day, deep pool by night
+   TYPE DM Serif Display for titles, DM Sans for text
+   LAYOUT title band across the top, scene full-bleed beneath; then bands; phone stacks title, scene, specimen strip */
+:root{color-scheme:light dark;
+--bg:light-dark(#f5f8f3,#0b1613);
+--panel:light-dark(#ffffff,#12211d);
+--ink:light-dark(#14221d,#e6efe9);
+--soft:light-dark(#4a5c54,#a8bcb2);
+--line:light-dark(#d6e2d8,#24382f);
+--green:light-dark(#2f6b3f,#7cc48f);
+--blue:light-dark(#1d6a86,#6cc0dc);
+--coral:light-dark(#c8432a,#ff8a6b);
+--band:light-dark(#e6efe4,#0f1e1a)}
+:root[data-theme=light]{color-scheme:light}
+:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px;scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.6 "DM Sans",system-ui,sans-serif;overflow-x:clip}
+img{max-width:100%}
+a{color:var(--blue);text-underline-offset:3px}
+h1,h2,h3{font-family:"DM Serif Display",Georgia,serif;font-weight:400;letter-spacing:-.01em;line-height:1.08;margin:0;text-wrap:balance}
+h1{font-size:clamp(40px,6vw,72px);font-weight:400}
+h2{font-size:clamp(30px,3.6vw,44px);font-weight:400;margin-bottom:14px}
+h3{font-size:22px;font-weight:400;margin-bottom:6px}
+p{margin:0 0 12px;max-width:68ch}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding-block:clamp(36px,5vw,72px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.alt{background:var(--band)}
+.era{color:var(--green);font-weight:700;font-size:15px;margin-bottom:6px}
+.lede{font-size:18px;color:var(--soft)}
+nav{position:sticky;top:0;z-index:5;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;flex-wrap:wrap;gap:4px 18px;align-items:center;padding:12px max(5vw,16px)}
+nav b{font-family:"DM Serif Display",Georgia,serif;font-weight:400;font-size:19px;margin-right:auto}
+nav a{color:var(--ink);text-decoration:none;font-weight:600;font-size:15px;padding:8px 0}
+nav a:hover,nav a:focus-visible{color:var(--coral)}
+.hero{padding-top:clamp(28px,4vw,56px);padding-bottom:20px}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px 48px;align-items:center}
+.me{width:clamp(220px,30vw,360px);aspect-ratio:4/5;object-fit:cover;object-position:50% 20%;border-radius:14px;border:4px solid var(--panel);box-shadow:0 10px 30px -14px #0008}
+.facts{margin-top:22px}
+.hero .lede{margin:14px 0 0}
+.facts{display:grid;gap:8px;font-size:15px;color:var(--soft);border-left:3px solid var(--green);padding-left:16px}
+.facts strong{color:var(--ink)}
+.scene{position:relative;height:clamp(300px,42vw,560px);background:#2a3a2c}
+.scene img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 55%}
+.cap{position:absolute;right:max(5vw,16px);bottom:12px;color:#e8f0ea;font-size:13px;background:#0b1613cc;padding:4px 10px;border-radius:4px}
+.strip{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:14px;margin-top:-56px;position:relative}
+.spec{background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 8px 12px;text-decoration:none;color:var(--ink);display:grid;gap:4px;box-shadow:0 6px 18px -10px #0006}
+.spec:hover{border-color:var(--green)}
+.spec img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:6px;margin-bottom:6px}
+.spec b,.spec i{padding-inline:4px}
+.spec b{font-size:15px}
+.spec i{font-size:13px;color:var(--soft)}
+.note{font-size:13px;color:var(--soft);margin-top:10px}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:28px 48px}
+.grid3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.card{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:20px}
+.shot{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:8px;margin-bottom:14px;display:block}
+figure{margin:0}
+figcaption{font-size:13px;color:var(--soft);margin-top:6px}
+.ph{border:2px dashed var(--line);border-radius:10px;aspect-ratio:4/3;display:grid;place-items:center;text-align:center;color:var(--soft);font-size:14px;padding:12px;background:repeating-linear-gradient(135deg,transparent 0 12px,color-mix(in srgb,var(--green) 6%,transparent) 12px 24px);margin-bottom:14px}
+.past li{margin-bottom:8px}
+.student .ph{aspect-ratio:1/1;border-radius:50%;width:120px;margin-inline:auto}
+.student dl{display:grid;grid-template-columns:auto 1fr;gap:4px 10px;font-size:15px;margin:10px 0 0}
+.student dt{color:var(--soft)}
+.student dd{margin:0}
+.posts{list-style:none;margin:0;padding:0;display:grid;gap:0}
+.posts li{display:grid;grid-template-columns:7.5em minmax(0,1fr);gap:16px;padding:12px 0;border-top:1px solid var(--line)}
+.posts time{color:var(--soft);font-size:14px;white-space:nowrap;padding-top:2px}
+.posts a{font-weight:600;color:var(--ink)}
+.posts span{display:block;font-size:15px;color:var(--soft)}
+.feature{background:var(--green);color:#fff;border-radius:14px;padding:clamp(20px,3vw,32px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.8fr);gap:24px;align-items:center}
+.feature h3{font-size:30px;font-weight:400}
+.feature p{color:#eaf4ec}
+.feature .ph{border-color:#ffffff66;color:#eaf4ec;margin:0;background:repeating-linear-gradient(135deg,transparent 0 12px,#ffffff10 12px 24px)}
+.ig{display:flex;gap:18px;align-items:center;padding:24px;border-radius:12px;background:#ffffff;color:#14221d;text-decoration:none;box-shadow:0 10px 30px -16px #0009;min-height:160px}
+.ig:hover,.ig:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
+.ig svg{flex:none;width:64px;height:64px;padding:12px;border-radius:18px;color:#fff;background:linear-gradient(135deg,#f9ce34,#ee2a7b 50%,#6228d7)}
+.ig b{display:block;font-family:"DM Serif Display",Georgia,serif;font-weight:400;font-size:21px;line-height:1.15}
+.ig span span{display:block;font-weight:700;color:#c13584;margin-top:2px}
+.ig small{display:block;color:#4a5c54;font-size:14px;margin-top:4px}
+.lhead{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px;margin:36px 0 8px}
+.lhead a{font-weight:700}
+.article{max-width:720px;margin:0 auto}
+.article h1{font-size:clamp(34px,5vw,52px);margin:6px 0 24px}
+.article h3{margin:28px 0 8px}
+.article p{font-size:18px;line-height:1.7}
+.article .era{display:block;margin-top:20px}
+.back{font-weight:700;text-decoration:none}
+.back::before{content:"← "}
+blockquote{margin:24px 0;padding:4px 0 4px 20px;border-left:4px solid var(--green);font-family:"DM Serif Display",Georgia,serif;font-size:21px;line-height:1.5}
+.pnote{font-size:14px!important;color:var(--soft);border:1px dashed var(--line);border-radius:8px;padding:10px 14px}
+.pn{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-top:40px;padding-top:20px;border-top:1px solid var(--line)}
+.pn a{text-decoration:none;font-weight:700;color:var(--ink)}
+.pn small{display:block;color:var(--soft);font-weight:400}
+.pn .nx{text-align:right}
+[hidden]{display:none!important}
+.btn{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;font-weight:700;text-decoration:none;background:var(--coral);color:#fff}
+.btn.ghost{background:transparent;color:inherit;border:2px solid currentColor}
+.news{display:grid;grid-template-columns:repeat(auto-fit,minmax(16em,1fr));gap:14px}
+.news a{display:block;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px;text-decoration:none;color:var(--ink)}
+.news a:hover{border-color:var(--blue)}
+.news small{display:block;color:var(--soft);font-size:13px;margin-top:6px}
+.pubs{padding-left:20px}
+.pubs li{margin-bottom:12px;max-width:80ch}
+.line{position:relative;display:grid;gap:18px;padding-left:28px}
+.line::before{content:"";position:absolute;left:8px;top:6px;bottom:6px;width:4px;border-radius:2px;background:linear-gradient(var(--blue),var(--green))}
+.line div{position:relative}
+.line div::before{content:"";position:absolute;left:-26px;top:6px;width:14px;height:14px;border-radius:50%;background:var(--bg);border:3px solid var(--green)}
+.line div.now::before{border-color:var(--coral);background:var(--coral)}
+.line b{display:block}
+.courses{columns:2;column-gap:40px;padding-left:20px}
+.courses li{break-inside:avoid;margin-bottom:6px}
+footer{background:#0b1613;color:#cfe0d6}
+footer a{color:#8fd1e6}
+footer .grid3{align-items:start}
+@media(max-width:900px){.strip{grid-template-columns:repeat(3,minmax(0,1fr))}.grid3{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+@media(max-width:700px){.hero .wrap{grid-template-columns:minmax(0,1fr) auto}.me{width:150px}}
+@media(max-width:700px){.grid2,.feature{grid-template-columns:minmax(0,1fr)}.courses{columns:1}}
+@media(max-width:600px){.strip{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:-36px}.grid3{grid-template-columns:minmax(0,1fr)}.posts li{grid-template-columns:minmax(0,1fr);gap:2px}nav b{width:100%}}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<nav><div class="wrap"><b>Steve Merkley</b><a href="#research">Research</a><a href="#journal">Field journal</a><a href="#teaching">Teaching</a><a href="#cv">CV</a><a href="#contact">Contact</a></div></nav>
+
+<main id="home">
+<header class="band hero"><div class="wrap">
+  <div>
+    <h1>Of Beavers, Birds &amp; Bugs</h1>
+    <p class="lede">I'm Dr. Steve Merkley, Instructor of Biology at Cochise College in Sierra Vista, Arizona. I teach biology, ecology and environmental science, and I study how ecological disturbances change the diversity and abundance of organisms in terrestrial and aquatic ecosystems.</p>
+    <div class="facts">
+    <div><strong>Now:</strong> San Pedro River, with student researchers</div>
+    <div><strong>Studying:</strong> beavers, mammal corridors, freshwater invertebrates</div>
+    <div><strong>Next:</strong> sabbatical at the University of Exeter, studying how Eurasian beavers affect aquatic insects and birds</div>
+  </div>
+  </div>
+  <img class="me" src="img/steve.jpg" alt="Steve Merkley smiling, wearing a Cochise College T-shirt">
+</div></header>
+
+<div class="scene"><img src="img/river.jpg" alt="The San Pedro River, brown with summer flow, lined by cottonwoods and willows"><span class="cap">San Pedro River, Cochise County</span></div>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <div class="strip" id="strip"></div>
+</div></section>
+
+<section class="band" id="research"><div class="wrap">
+  <h2>Research on the San Pedro</h2>
+  <p class="lede">Since 2019 my students and I have worked on the San Pedro River, one of the last free-flowing rivers in the desert Southwest.</p>
+  <div class="grid3" style="margin-top:24px">
+    <article class="card"><img class="shot" src="img/caddisfly.jpg" alt="Caddisfly larva under the microscope"><div class="era">2019 to present</div><h3>Freshwater invertebrates</h3><p>Diversity and abundance of aquatic invertebrates in the San Pedro River.</p></article>
+    <article class="card"><img class="shot" src="img/lion.jpg" alt="Mountain lion on a trail camera"><div class="era">2019 to present</div><h3>Mammal corridors</h3><p>How mammals use habitat corridors in the San Pedro River watershed.</p></article>
+    <article class="card"><img class="shot" src="img/beaver.jpg" alt="Beaver swimming with a stick in its mouth"><div class="era">2019 to present</div><h3>Beaver ecology</h3><p>Tracking beaver activity on the river, camera-trapping, and measuring the impact of beaver-modified habitat on resident and migratory birds.</p></article>
+  </div>
+  <div class="grid2" style="margin-top:40px">
+    <div><div class="era">2013 to 2016, UC Riverside</div><h3>Cross-ecosystem food web subsidies</h3><p>My dissertation asked how the quality and quantity of aquatic insects shape the growth and numbers of riparian spiders, using C:N and C:P ratios as a measure of food quality.</p>
+    <div class="era" style="margin-top:20px">2009 to 2011, BYU</div><h3>Mosquitofish and desert spring food webs</h3><p>Mesocosm experiments showed that invasive western mosquitofish cut the biomass of emerging aquatic insects, especially chironomid midges, more than native fish did, with knock-on effects for web-building spiders.</p></div>
+    <div><h3>Past projects</h3><ul class="past"><li>Terrestrial spiders, <i>Tetragnatha nitens</i></li><li>Invasive western mosquitofish (<i>Gambusia affinis</i>) and aquatic insect emergence</li><li>Overwintering of mosquitofish compared with native least chub</li><li>Community ecology of desert rock pools</li></ul></div>
+  </div>
+</div></section>
+
+<section class="band" id="journal"><div class="wrap">
+  <h2>Field journal</h2>
+  <div class="feature">
+    <div><h3>Sabbatical notes from Exeter</h3><p>I'm spending my sabbatical at the University of Exeter in England, studying how Eurasian beavers (<i>Castor fiber</i>) change life for aquatic insects and birds. Beavers are returning to British rivers after centuries away, which makes a natural comparison with the North American beavers I follow on the San Pedro.</p><p>I'll post short notes from the field here as the work goes on.</p><a class="btn" href="#all-posts">Browse all posts</a></div>
+    <a class="ig" href="https://www.instagram.com/dr.merk/">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.4" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.6" cy="6.4" r="1.3" fill="currentColor"/></svg>
+      <span><b>Follow along on Instagram</b><span>@dr.merk</span><small>Photos from the field in Exeter and on the San Pedro</small></span>
+    </a>
+  </div>
+  <div class="lhead"><h3>Latest posts</h3><a href="#all-posts">See all 16 posts</a></div>
+  <ul class="posts" id="posts"></ul>
+</div></section>
+
+<section class="band alt" id="news"><div class="wrap">
+  <h2>In the news</h2>
+  <div class="news" id="newslist"></div>
+</div></section>
+
+<section class="band" id="teaching"><div class="wrap grid2">
+  <div><h2>Teaching</h2><p class="lede">I teach majors and non-majors, in labs, online and outdoors.</p>
+  <ul class="courses"><li>General Biology for non-majors</li><li>Environmental Biology</li><li>Intro Biology for Allied Health</li><li>General Biology 1 and 2</li><li>Ecology</li><li>Special Topics: independent study</li><li>Special Topics: marine biology field course</li></ul>
+  <p class="note">Earlier: Palm Beach State College (Concepts in Biology, Intro to Environmental Science), UC Riverside (Ecology and Conservation Biology), Chaffey College (Concepts in Biology), BYU-Idaho online (Environmental Stewardship).</p></div>
+  <figure style="align-self:start"><img class="shot" style="aspect-ratio:1;margin:0" src="img/redstart.jpg" alt="Painted redstart with a red breast perched on a thorny branch"><figcaption>Painted redstart (<i>Myioborus pictus</i>), May 2020.</figcaption></figure>
+</div></section>
+
+<section class="band alt" id="cv"><div class="wrap grid2">
+  <div><h2>Path so far</h2>
+  <div class="line">
+    <div><b>2009, B.S. Biology</b>Brigham Young University</div>
+    <div><b>2011, M.S. Biology</b>Brigham Young University</div>
+    <div><b>2016, Ph.D. Evolution, Ecology and Organismal Biology</b>University of California, Riverside</div>
+    <div><b>2016 to 2018</b>Associate Professor, Palm Beach State College</div>
+    <div><b>2019 to present</b>Instructor of Biology, Cochise College</div>
+    <div class="now"><b>Coming up</b>Sabbatical, University of Exeter, UK</div>
+  </div></div>
+  <div><h2>Publications</h2>
+  <ol class="pubs" reversed>
+    <li>Merkley, S., Emanuele, F., Cebreros, S. and Perez, L. (2024). Evidence of food-caching behavior in the American beaver and after pond drying in the San Pedro River, Arizona, USA. <i>Western North American Naturalist</i> 84(1): 145 to 152.</li>
+    <li>Merkley, S., Emanuele, F., Durham, K. and Puckett, K. (2022). Evidence of resident mountain lions (<i>Puma concolor</i>) on the San Pedro Riparian National Conservation Area. <i>Journal of the Arizona-Nevada Academy of Science</i> 50(1): 9 to 16.</li>
+    <li>Merkley, S., Rader, R. and Schaalje, B. (2015). Western mosquitofish (<i>Gambusia affinis</i>) reduce aquatic food subsidies to terrestrial consumers in a desert spring ecosystem. <i>Freshwater Science</i> 34: 564 to 573.</li>
+    <li>Walton, W., McConnell, N., Why, A., Merkley, S., et al. (2014). Assessment of native fishes for vector control in Orange County, California. <i>Proc. Mosquito and Vector Control Assoc. of California</i> 82: 70 to 79.</li>
+    <li>Priddis, E., Rader, R., Belk, M., Schaalje, B. and Merkley, S. (2009). Can separation along the temperature niche axis promote coexistence between native and invasive species? <i>Diversity and Distributions</i> 15(4): 682 to 691.</li>
+  </ol>
+  <a class="btn ghost" href="#cv">Full CV (PDF)</a></div>
+</div></section>
+
+</main>
+<main id="reader" class="band" hidden></main>
+
+<footer class="band" id="contact"><div class="wrap grid3">
+  <div><h2 style="color:#fff">Get in touch</h2><p>Students, collaborators and fellow river people are welcome.</p></div>
+  <div><b>Dr. Steve Merkley</b><br>Instructor of Biology, Cochise College<br>901 Colombo Ave.<br>Sierra Vista, AZ 85635</div>
+  <div><a href="mailto:merkleys@cochise.edu">merkleys@cochise.edu</a><br><a href="https://www.instagram.com/dr.merk/">Instagram: @dr.merk</a><p class="note" style="color:#9fb5aa">Service: Friends of the Huachuca Mountains board, Friends of the San Pedro River beaver team leader, Undergraduate Research Club advisor.</p><p class="note" style="color:#9fb5aa">Portrait by Julius Schlosburg, Beaverfest 2026. Other photos by Steve Merkley.</p></div>
+</div></footer>
+
+
+<script>
+{
+const species=[
+ ["beaver-sq.jpg","American beaver","Castor canadensis","Beaver swimming with a stick"],
+ ["lion.jpg","Mountain lion","Puma concolor","Mountain lion walking past a trail camera"],
+ ["tarantula.jpg","Desert tarantula","Aphonopelma chalcodes","Tarantula on gravel"],
+ ["waterbug.jpg","Giant water bug","Lethocerus medius","Giant water bug in a sorting tray"],
+ ["tanager.jpg","Summer tanager","Piranga rubra","Red summer tanager perched among willow leaves"]];
+document.getElementById("strip").innerHTML=species.map(s=>`<a class="spec" href="#research"><img src="img/${s[0]}" alt="${s[3]}" loading="lazy"><b>${s[1]}</b><i>${s[2]}</i></a>`).join("");
+
+
+const posts=[
+ ["2019-03-27","Life in Southeast AZ","Moving from Florida to Cochise College, and first field trips to local conservation sites.","2019/03/27/life-in-southeast-az"],
+ ["2016-07-06","Dissertation Defense and New Job","Defending the PhD and heading to Palm Beach State College.","2016/07/06/dissertation-defense-and-new-job"],
+ ["2015-08-05","Spider count timelapse","A timelapse of spider counts at the Prado wetlands.","2015/08/05/spider-count-timelapse"],
+ ["2015-06-25","Field mesocosm studies begin","Starting the 2015 field season, with twine on posts to attract Tetragnatha.","2015/06/25/field-mesocosm-studies-begin"],
+ ["2015-04-10","Spider season is back","Collecting spiders for a second year of study.","2015/04/10/spider-season-is-back"],
+ ["2015-03-25","EEOB GradFest","Helping run graduate recruitment and presenting spider-diet research.","2015/03/25/eeob-gradfest"],
+ ["2015-03-02","Riverside Metropolitan Museum Outreach","A public talk on aquatic food webs.","2015/03/02/riverside-metropolitan-museum-outreach"],
+ ["2015-02-26","Dissertation Research Grant","A grant for stable isotope work in the summer study.","2015/02/26/dissertation-research-grant"],
+ ["2015-02-05","New Publication!","Invasive mosquitofish reduce aquatic insect emergence, in Freshwater Science.","2015/02/05/new-publication"],
+ ["2015-01-14","What if there were no mosquitoes?","A class vote on eliminating mosquitoes, and why the answer is complicated.","2015/01/14/what-if-there-were-no-mosquitoes"],
+ ["2014-08-01","Spiders starting to grow","Spiderlings molt and a 60-day feeding trial begins.","2014/08/01/spiders-starting-to-grow"],
+ ["2014-07-14","Spider babies and midges","Midge larvae appear and spider eggs hatch.","2014/07/14/spider-babies-and-midges"],
+ ["2014-07-03","Quals vanquished!","Passing qualifying exams and becoming a PhD candidate.","2014/07/03/quals-vanquished"],
+ ["2014-05-23","Teaching in College","Teaching students how to find and use information.","2014/05/23/teaching-in-college"],
+ ["2013-10-02","Spider Rearing","Learning to rear wild-caught spiders in the lab.","2013/10/02/spider-rearing"],
+ ["2013-09-30","Fall 2013 Quarter","Exam prep, stable isotopes and a Bio 5C ecology lab.","2013/09/30/fall-2013-quarter"]];
+const fmt=d=>{const [y,m,day]=d.split("-").map(Number);return new Date(y,m-1,day).toLocaleDateString("en-US",{month:"short",day:"numeric",year:"numeric"})};
+const esc=t=>String(t).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const slug=p=>p[3].split("/").pop();
+const item=p=>`<li><time datetime="${p[0]}">${fmt(p[0])}</time><div><a href="#post-${slug(p)}">${esc(p[1])}</a><span>${esc(p[2])}</span></div></li>`;
+document.getElementById("posts").innerHTML=posts.slice(0,3).map(item).join("");
+const FULL=[{"s": "life-in-southeast-az", "t": "Life in Southeast AZ", "d": "2019-03-27", "b": [["p", "I neglected this blog after completing my PhD and digging straight into my first full-time job as a professor at Palm Beach State College in South Florida. I learned a ton during my 2.5 years in Boca Raton and loved going to the beach and swimming in the ocean on an almost weekly basis. I made a lot of memories and gained a lot of useful experience that will help throughout the rest of my professional career."], ["p", "I recently started a new position as a full-time instructor at Cochise College in Southeast Arizona. Most of my time is spent at the main campus in Sierra Vista, but I also travel twice a week to teach a course at the Douglas campus. So far, I’m really enjoying my time here and realizing this is one of the most biodiverse places in the United States."], ["p", "I have a lot more freedom to take my students into the field to experience issues related to the environment and conservation firsthand. Here are a few places and pictures from places we’ve visited in the short 3 months I have been here:"], ["h", "Leslie Canyon National Wildlife Refuge"], ["photo", "Leslie Canyon photo"], ["h", "Ramsey Canyon Nature Preserve (TNC)"], ["photo", "Ramsey Canyon photo"], ["h", "Arevalos Farm"], ["photo", "Arevalos Farm photo"], ["h", "Whitewater Draw"], ["photo", "Whitewater Draw photo"], ["h", "San Pedro Riparian National Conservation Area"], ["photo", "San Pedro photo"]]}, {"s": "dissertation-defense-and-new-job", "t": "Dissertation Defense and New Job", "d": "2016-07-06", "b": [["p", "Well, this Friday, July 8, I will be defending my dissertation research and receiving my PhD in Evolution, Ecology, & Organismal Biology."], ["photo", "Palm Beach photo"], ["p", "After putting in 60 job applications and receiving many interviews, I have accepted a full-time position as an Associate Professor in Biology at Palm Beach State College (Boca Raton campus) in South Florida. Classes start on August 23, 2016. I will be teaching Intro Biology for Non-majors and Intro to Environmental Science. I’m pretty excited about being in the classroom full-time and taking advantage of all the outdoor stuff to explore in Florida and the southeast US."]]}, {"s": "spider-count-timelapse", "t": "Spider count timelapse", "d": "2015-08-05", "b": [["p", "Just wanted to share this video of me, Kevin, and Eric doing our spider counts out at Prado. Enjoy!"], ["link", "Watch the timelapse on YouTube", "https://www.youtube.com/watch?v=k2kd-RqOjO0"]]}, {"s": "field-mesocosm-studies-begin", "t": "Field mesocosm studies begin", "d": "2015-06-25", "b": [["p", "After obtaining all necessary permission and materials and getting through a busy quarter of teaching Bio 5B labs, I have officially kicked off the 2015 field season out in the Prado wetlands in Norco, CA. Two of my students (Eric and Kevin) from my 5B labs will be coming along with me for my bi-weekly spider counts. I’m excited to have them for company and extra help. It gets a little freaky out there at night with all the birds, frogs, coyotes, etc. I even saw a feral pig last month when I was out there sampling."], ["photo", "Eric measuring length of Tetragnatha spider"], ["p", "After a trial run of just putting posts around pools and not having much spider recruitment, I decided to add twine between posts and the spiders came quickly after. I don’t know how they choose their web building locations. It might just be the randomness of ballooning spiders landing on the right structure, but I had full size adults on some of my off-channel pools just a week after setting the pools up."], ["photo", "Eric and Kevin counting and measuring spiders"], ["p", "We’re also counting other species of spiders that use the structure, although right now I’m not the best at identifying other types of spiders. This might be something I add in as the weeks go on, but this is perfect habitat for Tetragnatha spiders (lots of firm structure right over a water source). I’m hoping to see a difference in how these predators respond to nutrient enrichment, which should affect the availability and/or nutrient quality of their prey."]]}, {"s": "spider-season-is-back", "t": "Spider season is back", "d": "2015-04-10", "b": [["p", "Back for year 2 of my spider studies! A couple weeks ago, I got to go out and see if the spiders I study were out and about in Prado Wetlands. There was a healthy population and it didn’t take long to bring back a couple dozen of them for further analysis in the lab. Before drying them in the oven and grinding them for nutrient analysis, I was able to take some awesome pictures of them using the dissecting scope."], ["photo", "Tetragnatha spiders under the dissecting scope (5 photos)"]]}, {"s": "eeob-gradfest", "t": "EEOB GradFest", "d": "2015-03-25", "b": [["p", "Every spring, we have a recruitment weekend for incoming students to our graduate program. This year, I was on the student committee helping to organize it. We recruited current grad students to give presentations and help act as guides to the prospective students. I also provided van transportation for the prospective students between their hotel and campus and moderated the talks/ran the AV system on Saturday. In addition, I was fortunate enough to be able to present my research on spider diets. It was a good experience and I think it gave me good practice for the SFS (Society for Freshwater Science) meetings I will be attending in May. We had a great group of prospective students and I hope that many of them choose to come to UCR to pursue their graduate studies. Although it is currently spring break, I am writing up my research into a manuscript that I will submit in the coming months."]]}, {"s": "riverside-metropolitan-museum-outreach", "t": "Riverside Metropolitan Museum Outreach", "d": "2015-03-02", "b": [["p", "Downtown Riverside has a “First Sundays” event every month where museums are open to the public to come out and enjoy. This month, the graduate students in my program (Evolution, Ecology, & Organismal Biology) were able to participate in outreach by sharing booths, activities, and talks with the general public. I gave a talk about ‘Aquatic Food Webs’ and got to teach kids about why freshwater ecosystems are so cool."], ["photo", "Talk at the Riverside Metropolitan Museum (2 photos)"]]}, {"s": "dissertation-research-grant", "t": "Dissertation Research Grant", "d": "2015-02-26", "b": [["p", "I just received $1000 from UCR Graduate Division to use towards my dissertation research and specifically to use to measure stable isotopes of aquatic insects and Tetragnathid spiders this summer during my enrichment study."]]}, {"s": "new-publication", "t": "New Publication!", "d": "2015-02-05", "b": [["p", "The project I completed for my Master’s project will be published this June in Freshwater Science. We showed that invasive mosquitofish significantly reduced aquatic insect emergence, thus interrupting energy flow to terrestrial consumers in desert spring ecosystems."], ["link", "Read it online at JSTOR", "http://www.jstor.org/stable/10.1086/680381"]]}, {"s": "what-if-there-were-no-mosquitoes", "t": "What if there were no mosquitoes?", "d": "2015-01-14", "b": [["p", "This week, I posed this question to students in the upper-level Ecology discussion course I’m teaching. I put it to a vote and surprisingly most students wanted to keep these pests around. Some of these future medical doctors even argued we need mosquitoes to keep human population growth under control! How brutal! I referenced the above article written by Janet Fang in Nature in 2010. Fang argues that most of the ecosystem services that mosquitoes provide are easily replaceable or insignificant and it’s not worth the collateral damage to keep them around (mosquito-borne diseases kill over 1 million people annually). Unfortunately, it’s very difficult to eliminate the most deadly mosquito species."], ["photo", "Mosquito"], ["p", "What do you think? Do we really need mosquitoes?"]]}, {"s": "spiders-starting-to-grow", "t": "Spiders starting to grow", "d": "2014-08-01", "b": [["p", "I’ve had my first few spiders start to molt and make it to 2nd instar! This is a great sign and marks the beginning of the 60 day feeding trial."], ["photo", "2nd instar spider on graph paper"], ["p", "I use this graph paper as a background so I can later determine the TPL (tibia-patella length) of the front legs of each spider in millimeters after each molt. I did measure a number of the 1st instars to see the growth between stages. As an example, this specific spider went from a TPL of 0.23 mm to 0.67 mm after its molt. I am also measuring biomass of live spiders after each molt as well."]]}, {"s": "spider-babies-and-midges", "t": "Spider babies and midges", "d": "2014-07-14", "b": [["p", "I’m starting to get prepared to kick off my feeding experiments. My midge larvae finally made an appearance on Saturday. It is a bit frustrating raising these, because you feed them, change their water every day, and cannot see them for a while after the eggs are put into the aquaria. I’d like to thank Frank Whiteman, Jim Jenson, and everyone else at the Mid-Continent Ecology Division of EPA in Duluth, MN for talking me through rearing midges and also shipping me a couple batches of eggs overnight. Hopefully, they will fulfill the purpose that I have in store for them."], ["photo", "Chironomid larvae, 12 July 2014"], ["p", "Also, my first spider eggs hatched last week. It is a somewhat magical sight to see all these tiny spiderlings appear overnight and start spinning silk right away. I got some great close-ups of a 1st instar that escaped the cup. It should be an exciting couple of weeks, as I officially start the feeding trials."]]}, {"s": "quals-vanquished", "t": "Quals vanquished!", "d": "2014-07-03", "b": [["p", "I have officially passed all my qualifying exams, as my oral exam paperwork has finally been turned in. I am now a PhD candidate! In other news, our manuscript from the experiments during my master’s work has been accepted by the associate editor and sent to the editor-in-chief at Freshwater Science. As a funny side note, whenever I got correspondence on this paper from the associate editor, he would also address me as Dr. Merkley. I guess he thought I was smarter than I actually am."], ["photo", "Tetragnathid spider close-up"], ["p", "Now, onto the exciting research of the feeding ecology of Tetragnathid spiders. As you can see by these pictures I recently took, they are beautiful creatures and awe-inspiring predators. Eight-eyes and very intimidating jaws! I have my prey ready to go for the most part (mosquitoes, midges, fruit flies). Now, I’m just waiting for some spiderlings to hatch!"]]}, {"s": "teaching-in-college", "t": "Teaching in College", "d": "2014-05-23", "b": [["p", "Last quarter, I took a class called “Advanced University Pedagogy” with other grad students in various departments here at UCR. This quarter, I am working on putting together a teaching portfolio, which consists of essays, teaching statements, teaching evaluations, annotated syllabus, presentation, and so on. We read from a number of books as part of the course and I thought I’d share something interesting I learned about being an effective professor. The following passage is taken from Student Engagement Techniques: A Handbook for College Faculty by Elizabeth Barkley:"], ["quote", "For those of us accustomed to teaching data-intensive courses, it is difficult to shift the emphasis from the learning of information to learning how to find and then use the information. Information recall is easier to teach, test, and maybe even to learn. Nevertheless, changing the focus of your course from content coverage (which is usually information-driven) to uncovering the content (which is usually process- and application-driven) is more relevant to the changed environment in which students must function both during and after college. (p. 87 Barkley)"], ["p", "This is powerful. All the information we learn and teach in college can easily be found in books and on the Internet. So why do people keep coming to college? Not so they can learn the information, but so they can learn how to find and use information. In my mind, thinking about this should change the way a lot of professors teach. We’ve all been in classes with “information overload”. Professors should be less concerned about covering all the material and more concerned with teaching students how to uncover the material on their own."]]}, {"s": "spider-rearing", "t": "Spider Rearing", "d": "2013-10-02", "b": [["p", "Today, I started my journey on learning how to rear wild-caught spiders in the lab for my dissertation research. I know there will be some trial and error keeping these critters alive, but I am looking forward to using them in my experiments. Thanks to Jim Starrett and Crystal Chaw in Cheryl Hayashi’s lab for the advice and information to help me get started."], ["photo", "Spider in the lab"]]}, {"s": "fall-2013-quarter", "t": "Fall 2013 Quarter", "d": "2013-09-30", "b": [["p", "I’m starting the third year of my PhD program here at UC-Riverside. I am currently preparing for the 2nd half of my qualifying exams, which consists of a written and oral research proposal for my dissertation work before a committee of 5, followed up by the requisite questioning period. I am also taking a stable isotopes class to learn the techniques and theory of the use of stable isotopes in ecological research. Lastly, I am a teaching assistant for the Bio 5C laboratory, which consists of various exercises teaching students the principles of ecology and evolution (such as Encelia demography, pillbug population estimations, and mammal skull phylogeny). Should be a great year and hopefully filled with lots of success."]]}];
+const home=document.getElementById("home"),reader=document.getElementById("reader");
+const block=b=>b[0]==="p"?`<p>${esc(b[1])}</p>`:b[0]==="h"?`<h3>${esc(b[1])}</h3>`:b[0]==="quote"?`<blockquote>${esc(b[1])}</blockquote>`:b[0]==="link"?`<p><a class="btn ghost" href="${esc(b[2])}">${esc(b[1])}</a></p>`:`<p class="pnote">Photo from the original post: ${esc(b[1])}</p>`;
+const route=()=>{
+ const h=decodeURIComponent(location.hash.slice(1));
+ const i=FULL.findIndex(x=>"post-"+x.s===h);
+ if(h==="all-posts"||i>=0){
+  home.hidden=true;reader.hidden=false;
+  if(i<0){reader.innerHTML=`<div class="article"><a class="back" href="#journal">Back to home</a><h1>Field journal</h1><p class="lede">Every post, newest first. New sabbatical notes from Exeter will appear at the top.</p><ul class="posts">${posts.map(item).join("")}</ul></div>`}
+  else{const x=FULL[i],prev=FULL[i+1],next=FULL[i-1];
+   reader.innerHTML=`<article class="article"><a class="back" href="#all-posts">All posts</a><time class="era" datetime="${x.d}">${fmt(x.d)}</time><h1>${esc(x.t)}</h1>${x.b.map(block).join("")}<nav class="pn">${prev?`<a href="#post-${prev.s}"><small>Older</small>${esc(prev.t)}</a>`:"<span></span>"}${next?`<a class="nx" href="#post-${next.s}"><small>Newer</small>${esc(next.t)}</a>`:"<span></span>"}</nav></article>`}
+  window.scrollTo(0,0);
+ }else{
+  home.hidden=false;reader.hidden=true;
+  const el=h&&document.getElementById(h);if(el)el.scrollIntoView();
+ }};
+window.addEventListener("hashchange",route);route();
+
+const news=[
+ ["San Pedro River beaver survey enters sixth year","Tucson Spotlight","Oct 2026","https://www.tucsonspotlight.org/san-pedro-river-beaver-survey-enters-sixth-year/"],
+ ["BeaverFest celebrates the little critters' big work in Southern Arizona river restoration","AZ Luminaria","Oct 2026","https://azluminaria.org/2026/10/05/beaverfest-celebrates-the-little-critters-big-work-in-southern-arizona-river-restoration/"],
+ ["Once-common San Pedro River beavers making tiny comeback","Arizona Daily Star","Apr 2023","https://tucson.com/news/local/article_a30c94da-df12-11ed-8ae4-734100e4eb96.html"],
+ ["Cochise College research group finds evidence of resident mountain lions at the San Pedro","Sierra Vista Herald/Review","Nov 2022","https://www.myheraldreview.com/news/cochise_county/cochise-college-research-group-finds-evidence-of-resident-mountain-lions-at-the-san-pedro/article_51c48c42-6a8a-11ed-acf8-a37ddcd1c8b3.html"],
+ ["Researching their way to the top","Sierra Vista Herald/Review","Jul 2022","https://www.myheraldreview.com/news/schools/researching-their-way-to-the-top/article_65d85428-fef3-11ec-b0f0-d3ed27b87349.html"],
+ ["Carr House reopens for first full season since pandemic","Sierra Vista Herald/Review","May 2022","https://www.myheraldreview.com/news/classroom/carr-house-reopens-for-first-full-season-since-pandemic/article_0bda0444-daef-11ec-b304-d741f8e87a57.html"],
+ ["Mammals of the San Pedro River abound","Sierra Vista Herald/Review","May 2022","https://www.myheraldreview.com/news/soco_life/mammals-of-the-san-pedro-river-abound/article_a7476576-d78d-11ec-851a-a700d8129006.html"],
+ ["Where are all the beavers on Arizona's San Pedro River? Volunteers go looking for them","Arizona Republic","Dec 2021","https://www.azcentral.com/story/news/local/arizona-environment/2021/12/29/volunteers-search-beavers-arizonas-san-pedro-river/8853593002/"],
+ ["Cochise College's Pit Fire receives enthusiastic response from community","Sierra Vista Herald/Review","Oct 2021","https://www.myheraldreview.com/news/cochise_county/cochise-colleges-pit-fire-receives-enthusiastic-response-from-community/article_e04935d6-22f0-11ec-8520-fbe408a66b4a.html"],
+ ["Building dams by night, beavers resurface along Arizona's San Pedro River","Arizona Republic","Apr 2021","https://www.azcentral.com/story/news/local/arizona-environment/2021/04/09/beavers-photos-capture-them-building-dams-san-pedro-river-arizona/7100108002/"],
+ ["Beaver believers see signs of rodent rebound on San Pedro River","Arizona Daily Star","Apr 2021","https://tucson.com/news/local/beaver-believers-see-signs-of-rodent-rebound-on-san-pedro-river/article_c4aec52d-8477-52e4-8f9b-008ac4a00bca.html"],
+ ["Finding a sense of place in Cochise County","Sierra Vista Herald/Review","Feb 2021","https://www.myheraldreview.com/news/community/finding-a-sense-of-place-in-cochise-county/article_faa4cada-72d8-11eb-abd6-af6e9c0e8a25.html"]];
+document.getElementById("newslist").innerHTML=news.map(n=>`<a href="${n[3]}">${n[0]}<small>${n[1]}, ${n[2]}</small></a>`).join("");
+
+}
+</script>
+</body>
+</html>
