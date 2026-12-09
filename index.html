@@ -113,7 +113,7 @@ blockquote{margin:24px 0;padding:4px 0 4px 20px;border-left:4px solid var(--gree
 .news a{display:block;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:14px 16px;text-decoration:none;color:var(--ink)}
 .news a:hover{border-color:var(--blue)}
 .news small{display:block;color:var(--soft);font-size:13px;margin-top:6px}
-.pubs{padding-left:20px}
+.pubs{padding-left:0;list-style:none}
 .pubs li{margin-bottom:12px;max-width:80ch}
 .line{position:relative;display:grid;gap:18px;padding-left:28px}
 .line::before{content:"";position:absolute;left:8px;top:6px;bottom:6px;width:4px;border-radius:2px;background:linear-gradient(var(--blue),var(--green))}
@@ -160,7 +160,7 @@ h2{font-size:30px}
 .posts li{grid-template-columns:minmax(0,1fr);gap:2px}
 .news{grid-template-columns:minmax(0,1fr)}
 .line{gap:14px}
-.pubs{padding-left:18px;font-size:15px}
+.pubs{font-size:15px}
 .article p{font-size:17px}
 .pn{grid-template-columns:minmax(0,1fr)}
 .pn .nx{text-align:left}
@@ -243,13 +243,14 @@ footer .grid3{gap:18px}
     <div class="now"><b>Coming up</b>Sabbatical, University of Exeter, UK</div>
   </div></div>
   <div><h2>Publications</h2>
-  <ol class="pubs" reversed>
-    <li>Merkley, S., Emanuele, F., Cebreros, S. and Perez, L. (2024). Evidence of food-caching behavior in the American beaver and after pond drying in the San Pedro River, Arizona, USA. <i>Western North American Naturalist</i> 84(1): 145 to 152.</li>
-    <li>Merkley, S., Emanuele, F., Durham, K. and Puckett, K. (2022). Evidence of resident mountain lions (<i>Puma concolor</i>) on the San Pedro Riparian National Conservation Area. <i>Journal of the Arizona-Nevada Academy of Science</i> 50(1): 9 to 16.</li>
-    <li>Merkley, S., Rader, R. and Schaalje, B. (2015). Western mosquitofish (<i>Gambusia affinis</i>) reduce aquatic food subsidies to terrestrial consumers in a desert spring ecosystem. <i>Freshwater Science</i> 34: 564 to 573.</li>
-    <li>Walton, W., McConnell, N., Why, A., Merkley, S., et al. (2014). Assessment of native fishes for vector control in Orange County, California. <i>Proc. Mosquito and Vector Control Assoc. of California</i> 82: 70 to 79.</li>
-    <li>Priddis, E., Rader, R., Belk, M., Schaalje, B. and Merkley, S. (2009). Can separation along the temperature niche axis promote coexistence between native and invasive species? <i>Diversity and Distributions</i> 15(4): 682 to 691.</li>
-  </ol>
+  <ul class="pubs">
+    <li><strong>Merkley, S., </strong>F. Emanuele, S. Cebreros*, and L. Perez*. 2024. Evidence of food-caching behavior in the American beaver (<em>Castor canadensis</em>) prior to and after pond drying in the San Pedro River, Arizona, USA. Western North American Naturalist 84(1):145-152.</li>
+    <li><strong>Merkley, S.</strong>, F. Emanuele, K. Durham, and K. Puckett.* 2022. Evidence of resident mountain lions (<em>Puma concolor</em>) on the San Pedro Riparian National Conservation Area (Arizona, USA). Journal of the Arizona-Nevada Academy of Science 50(1):9-16.</li>
+    <li><b>Merkley, S</b>., R. Rader, and B. Schaalje. 2015. Western mosquitofish (<i>Gambusia affinis</i>) reduce aquatic food web subsidies to terrestrial consumers in a desert spring ecosystem. Freshwater Science&nbsp;<b>34</b>:564-573.<br><a href="http://www.jstor.org/stable/10.1086/680381">http://www.jstor.org/stable/10.1086/680381</a></li>
+    <li>Walton, W., McConnell, N. Why, A., <strong>Merkley, S.</strong>, Saba, M., Semrow, A., Cummings, R., Nguyen, K., Newton, J. 2014. Assessment of native fishes for vector control in Orange County California.&nbsp;Proceedings and Papers of the Mosquito and Vector Control Association of California<em>,</em>&nbsp;82: 70-79.</li>
+    <li>Priddis, E., R. Rader, M. Belk, B. Schaalje, and&nbsp;<b>S. Merkley</b>.* 2009. Can separation along the temperature niche axis promote coexistence between native and invasive species? Diversity and Distributions 15(4):682-691.</li>
+  </ul>
+  <p class="note"><b>*</b>Undergraduate Author</p>
   <a class="btn ghost" href="#cv">Full CV (PDF)</a></div>
 </div></section>
 
