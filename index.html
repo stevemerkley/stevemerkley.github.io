@@ -127,9 +127,45 @@ footer{background:#0b1613;color:#cfe0d6}
 footer a{color:#8fd1e6}
 footer .grid3{align-items:start}
 @media(max-width:900px){.strip{grid-template-columns:repeat(3,minmax(0,1fr))}.grid3{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
-@media(max-width:700px){.hero .wrap{grid-template-columns:minmax(0,1fr) auto}.me{width:150px}}
+@media(max-width:700px) and (min-width:601px){.me{width:180px}}
 @media(max-width:700px){.grid2,.feature{grid-template-columns:minmax(0,1fr)}.courses{columns:1}}
-@media(max-width:600px){.strip{grid-template-columns:repeat(2,minmax(0,1fr));margin-top:-36px}.grid3{grid-template-columns:minmax(0,1fr)}.posts li{grid-template-columns:minmax(0,1fr);gap:2px}nav b{width:100%}}
+@media(max-width:600px){
+body{font-size:16px}
+nav .wrap{flex-wrap:nowrap;gap:16px;padding:10px 16px;overflow-x:auto;scrollbar-width:none}
+nav .wrap::-webkit-scrollbar{display:none}
+nav b{font-size:18px;flex:none;margin-right:4px}
+nav a{flex:none;font-size:14px;padding:10px 0}
+.hero{padding-top:22px;padding-bottom:18px}
+.hero .wrap{grid-template-columns:minmax(0,1fr);gap:18px}
+.me{order:-1;width:100%;aspect-ratio:5/4;object-position:50% 28%;border-width:0;border-radius:12px}
+h1{font-size:40px}
+h2{font-size:30px}
+.lede{font-size:16.5px}
+.facts{font-size:14.5px;margin-top:16px}
+.scene{height:230px}
+.cap{top:10px;right:12px;font-size:12px}
+.strip{display:flex;gap:12px;margin:-28px -16px 0;padding:0 16px 6px;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.strip::-webkit-scrollbar{display:none}
+.spec{flex:0 0 44%;scroll-snap-align:start}
+.band{padding-top:32px;padding-bottom:32px}
+.grid3{grid-template-columns:minmax(0,1fr)}
+.grid2{gap:24px}
+.card{padding:14px}
+.shot{aspect-ratio:16/10}
+.feature{padding:20px;gap:18px}
+.feature h3{font-size:26px}
+.ig{padding:16px;gap:14px;min-height:0}
+.ig svg{width:52px;height:52px;padding:10px;border-radius:14px}
+.ig b{font-size:19px}
+.posts li{grid-template-columns:minmax(0,1fr);gap:2px}
+.news{grid-template-columns:minmax(0,1fr)}
+.line{gap:14px}
+.pubs{padding-left:18px;font-size:15px}
+.article p{font-size:17px}
+.pn{grid-template-columns:minmax(0,1fr)}
+.pn .nx{text-align:left}
+footer .grid3{gap:18px}
+}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
